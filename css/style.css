@@ -1,0 +1,163 @@
+/* Main styles - mobile-first */
+:root{
+  --bg:#0f1724;
+  --glass-bg: rgba(255,255,255,0.04);
+  --muted: #9aa3b2;
+  --accent1: linear-gradient(135deg,#7c3aed,#06b6d4);
+  --accent2: linear-gradient(135deg,#06b6d4,#7c3aed);
+  --card-radius: 14px;
+  --glass-blur: 8px;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --shadow: 0 6px 18px rgba(2,6,23,0.6);
+  font-family: 'Inter', system-ui, -apple-system, 'Poppins', sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071024 0%, #0f1724 100%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px}
+.brand h1{margin:0;font-family:'Poppins';font-size:20px}
+.muted{color:var(--muted);font-size:12px;margin:0}
+.header-right{display:flex;align-items:center;gap:12px}
+.total-card{padding:10px 14px;border-radius:12px}
+.total-card .label{font-size:12px;color:var(--muted)}
+.total-amount{font-weight:700;font-size:18px}
+
+/* Buttons */
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:0;color:white;padding:10px 14px}
+.btn.ghost{background:transparent;border-style:dashed}
+.btn.icon-btn{display:inline-flex;gap:8px;align-items:center}
+.btn.danger{background:var(--danger);border:0;color:white}
+
+/* Container */
+.container{padding:16px;display:grid;grid-template-columns:1fr;gap:16px}
+.dashboard{display:grid;gap:14px}
+.summary-cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{padding:14px;border-radius:12px}
+.card-title{font-size:13px;color:var(--muted)}
+.card-value{font-size:18px;font-weight:700}
+.recent-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.recent-list li{font-size:13px;color:var(--muted)}
+
+.charts{display:grid;grid-template-columns:1fr;gap:12px}
+.chart-card{padding:12px}
+.chart{height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+
+.controls{padding:12px;}
+.filters{display:flex;flex-direction:column;gap:8px}
+.filter-item{display:flex;flex-direction:column}
+.filter-actions{display:flex;gap:8px}
+
+.expenses-section{padding:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.view-controls{display:flex;align-items:center;gap:8px}
+.search input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+
+.expenses-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.expense-card{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px}
+.expense-info{display:flex;gap:12px;align-items:center}
+.badge{padding:6px 10px;border-radius:999px;font-weight:600}
+.amount{font-weight:700}
+.small-muted{font-size:12px;color:var(--muted)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,6,12,0.6);z-index:60}
+.modal{width:92%;max-width:700px;border-radius:12px;padding:16px}
+.modal.small{max-width:420px}
+.modal-header{display:flex;justify-content:space-between;align-items:center}
+.form{display:flex;flex-direction:column;gap:12px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap}
+.form-group{flex:1;position:relative}
+.form-group.full{flex:1 1 100%}
+
+/* Inputs - leave space for floating label */
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  padding:14px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:transparent;
+  color:inherit;
+  outline:none;
+  transition:box-shadow .12s ease, border-color .12s ease;
+}
+
+/* Floating label that sits over the input border and moves to top when focused or filled */
+.form-group label{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  background:var(--glass-bg);
+  padding:0 8px;
+  pointer-events:none;
+  transition: all .18s ease;
+  font-size:14px;
+}
+
+/* Move label to top and overlap the border (overriding on the border line) */
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown) + label,
+.form-group select:focus + label {
+  top:-10px;
+  transform:none;
+  font-size:12px;
+  color:#cfe9ff;
+  left:10px;
+  padding:0 6px;
+  background:var(--glass-bg);
+}
+
+/* Make select text visible (black) inside dropdown and when opened */
+.form-group select{
+  color:#07263b;
+  background-color:#fff;
+}
+
+/* Also ensure options are visible */
+.form-group select option{
+  color:#000;
+  background:#fff;
+}
+
+/* Error messages */
+.error{font-size:12px;color:var(--danger);min-height:18px}
+.form-actions{display:flex;justify-content:flex-end;gap:8px}
+
+/* Toasts */
+.toast-root{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:90}
+.toast{padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.2);backdrop-filter:blur(6px)}
+.toast.error{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2)}
+
+/* Glass morphism */
+.glass{background:var(--glass-bg);box-shadow:var(--shadow);backdrop-filter: blur(var(--glass-blur));border:1px solid rgba(255,255,255,0.03)}
+
+/* Utility */
+.hidden{display:none}
+
+/* Category color map (fallback) */
+.cat-badge{padding:8px 10px;border-radius:999px;color:#07263b;font-weight:700}
+
+/* small screens adjustments */
+@media (min-width:768px){
+  .container{grid-template-columns:1fr;max-width:1100px;margin:0 auto}
+  .summary-cards{grid-template-columns:1fr 1fr 1fr}
+  .charts{grid-template-columns:1fr 1fr}
+}

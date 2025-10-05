@@ -1,0 +1,8 @@
+/* Simple animations */
+@keyframes slideInUp{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{animation:slideInUp .22s ease-out}
+.toast{animation:fadeIn .18s ease-out}
+.expense-card{transition:transform .18s ease,opacity .18s ease}
+.expense-card.enter{transform:translateX(0);opacity:1}
+.expense-card.leave{transform:translateX(-12px);opacity:0}

@@ -1,0 +1,13 @@
+@media (min-width:1024px){
+  .container{padding:28px}
+  .app-header{padding:22px 28px}
+  .logo{width:56px;height:56px}
+  .modal{padding:22px}
+  .chart{height:220px}
+  .expenses-list{display:block}
+  /* Desktop: table layout for expenses */
+  .expenses-list.table{display:block}
+  .table-head{display:flex;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));font-weight:700}
+  .table-row{display:flex;align-items:center;padding:12px;border-radius:10px}
+  .table-row .cell{flex:1}
+}
